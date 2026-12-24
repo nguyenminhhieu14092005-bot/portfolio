@@ -85,7 +85,9 @@ function upd(dt){t+=dt;at+=dt;yt+=dt;sub+=dt;const n=Math.min(8,Math.floor(sub/S
 const HY=P.head.position.y;
 /* ----- mức đồ họa: 0 đủ, 1 vừa, 2 nhẹ, 3 rất nhẹ ----- */
 let tier=0,fr=0,acc=0,q0=1;const blob=me(new T.PlaneGeometry(1.7,1.1),new T.MeshBasicMaterial({transparent:true,depthWrite:false,map:cv(128,128,c=>{const q=c.createRadialGradient(64,64,4,64,64,62);q.addColorStop(0,'rgba(10,4,40,.62)');q.addColorStop(1,'rgba(10,4,40,0)');c.fillStyle=q;c.fillRect(0,0,128,128)})}),s,0,.006,0);blob.rotation.x=-Math.PI/2;blob.castShadow=false;blob.visible=false;
-const lamb=new Map();function setTier(n){if(n<=tier)return;tier=n;if(n>=2){key.castShadow=false;r.shadowMap.enabled=false;fl.visible=false;blob.visible=true;s.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial){let m=lamb.get(o.material);if(!m){const a=o.material;m=new T.MeshLambertMaterial({color:a.color,map:a.map,emissive:a.emissive,emissiveMap:a.emissiveMap,emissiveIntensity:a.emissiveIntensity,vertexColors:a.vertexColors,side:a.side});lamb.set(a,m)}o.material=m;o.castShadow=false}});key.intensity*=.85}size()}
+const lamb=new Map(),KI=key.intensity;
+/* đổi mức hai chiều: lên lại được khi máy rảnh */
+function setTier(n){if(n===tier)return;const was=tier>=2,lo=n>=2;tier=n;if(was!==lo){key.castShadow=!lo;r.shadowMap.enabled=!lo;fl.visible=!lo;blob.visible=lo;key.intensity=lo?KI*.85:KI;s.traverse(o=>{if(!o.isMesh)return;if(lo){if(!o.material.isMeshStandardMaterial)return;const a=o.material;let m=lamb.get(a);if(!m){m=new T.MeshLambertMaterial({color:a.color,map:a.map,emissive:a.emissive,emissiveMap:a.emissiveMap,emissiveIntensity:a.emissiveIntensity,vertexColors:a.vertexColors,side:a.side});lamb.set(a,m)}o.userData.hi=[a,o.castShadow];o.material=m;o.castShadow=false}else if(o.userData.hi){[o.material,o.castShadow]=o.userData.hi;delete o.userData.hi}});r.shadowMap.needsUpdate=true}size()}
 const DPR=[1.5,1.15,.95,.7];
 function step(dt){dt=Math.min(.06,dt);upd(dt);acc=Math.min(.034,acc+dt);let k=0;while(acc>=1/60&&k<2){cloth(1/60,t);acc-=1/60;k++}if(k)skin();if(blob.visible){const h=1-g.position.y*.55;blob.scale.set(h,h,1);blob.material.opacity=h}}
 r.shadowMap.autoUpdate=false;

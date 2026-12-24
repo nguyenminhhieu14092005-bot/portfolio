@@ -174,4 +174,4 @@ const HS={genplay:['Giữ chân người chơi','Keeping players'],hiutoine:['4 
 TPL.deck=(L,R,row)=>HERO.slice(row?2:0).map(h=>{const p=PROJECTS.find(x=>x.id===h[0]);return`<li style="--c:${h[1]};--g:${h[2]};--rz:${h[3]};--k:${h[4]};--dl:${h[5]}"><a class="kd" href="${R}${TPL.url(p,L)}">${TPL.im(TPL.img(p),R,'',row)}<strong>${TPL.T(p.t,L)}</strong><em>${TPL.T(HS[p.id],L)}</em></a></li>`}).join('');
 }
 
-window.BUILD="fe652160";
+window.BUILD="31799246";
