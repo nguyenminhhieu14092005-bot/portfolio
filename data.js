@@ -173,3 +173,5 @@ const HERO=[['genplay','#c6ff3d','#c6ff3d66','-5deg',26,'0s'],['hiutoine','#ff8f
 const HS={genplay:['Giữ chân người chơi','Keeping players'],hiutoine:['4 mini game tự làm','4 mini games I made'],nghichthuyhan:['Onboarding và Tết 2027','Onboarding and Tết 2027'],menh:['App AI','AI app'],flappy:['Chiến lược IP game','Game IP strategy']};
 TPL.deck=(L,R,row)=>HERO.slice(row?2:0).map(h=>{const p=PROJECTS.find(x=>x.id===h[0]);return`<li style="--c:${h[1]};--g:${h[2]};--rz:${h[3]};--k:${h[4]};--dl:${h[5]}"><a class="kd" href="${R}${TPL.url(p,L)}">${TPL.im(TPL.img(p),R,'',row)}<strong>${TPL.T(p.t,L)}</strong><em>${TPL.T(HS[p.id],L)}</em></a></li>`}).join('');
 }
+
+window.BUILD="fe652160";
